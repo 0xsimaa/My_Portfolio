@@ -1,0 +1,60 @@
+---
+title: "Write-up Template"
+description: "A starting point for CTF write-ups and build notes — copy this file, change the frontmatter, delete the scaffolding."
+date: "2026-09-21"
+category: "CTF"
+tags:
+  - template
+event: "Example CTF 2026"
+platform: "Hack The Box"
+difficulty: "Medium"
+draft: true
+---
+
+This post is a template. It has `draft: true` in its frontmatter, so it never
+appears on **/blog** — flip that to `false` (or delete the line) to publish a
+real write-up.
+
+## Frontmatter
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `title` | yes | Shown on the card and the post page |
+| `date` | yes | `YYYY-MM-DD`; sorts the listings, newest first |
+| `description` | no | One-line summary on the card and in the RSS feed |
+| `category` | no | Shown as a chip on the card, e.g. `CTF` or `Research` |
+| `tags` | no | Renders as `#tag` chips and drives the blog filters |
+| `event` / `platform` / `difficulty` | no | CTF-only metadata |
+| `draft` | no | `true` hides the post everywhere |
+
+## Recon
+
+Fenced code blocks get syntax highlighting in both themes and a
+copy-to-clipboard button on hover.
+
+```bash
+nmap -sC -sV -oA scans/initial 10.10.10.10
+```
+
+## Exploitation
+
+> Callouts render as a tinted panel with a `//` marker — good for caveats,
+> spoiler warnings and "what I got wrong the first time" notes.
+
+```python
+import requests
+
+payload = {"user": "admin", "token": "..."}
+requests.post("http://target/login", data=payload, timeout=10)
+```
+
+## Privilege Escalation
+
+Headings get an anchor link on hover, so you can deep-link a specific section
+of a long write-up.
+
+## Takeaways
+
+- What the box or challenge was actually testing.
+- The technique worth remembering.
+- What to try earlier next time.

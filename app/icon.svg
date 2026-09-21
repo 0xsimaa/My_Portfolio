@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Chess knight">
+  <style>
+    /* Matte black on light browser chrome. A transparent favicon has no plate
+       to sit on, so on a dark tab strip the same fill would be invisible —
+       there it switches to the palette's text color. */
+    .piece { fill: #0A0F0D; }
+    @media (prefers-color-scheme: dark) {
+      .piece { fill: #E8F5EE; }
+    }
+  </style>
+  <g class="piece" transform="translate(32 34.75) scale(1.08) translate(-32 -34.75)">
+    <path fill-rule="evenodd" d="M38.5 9c-1.1 2.4-2.9 4.3-5.2 5.7-3.7 2.2-6.7 4-9.3 6-3.4 2.7-5.8 5.9-7.1 10-.7 2.2-1.1 4.3-1.3 6.7-.1 1.3 1.4 2.1 2.4 1.2l4.6-3.8c.8-.6 1.9-.5 2.5.3l1.5 2c.8 1.2.6 2.8-.5 3.7l-4.3 3.6c-2.1 1.8-3.4 4.4-3.5 7.2h27.8c.6-5.5 1.5-10.2 2.1-15.2.6-5.9.3-11-1.3-15.7-1.7-5-4.4-9-8.4-11.7zM29.3 24.2a1.9 1.9 0 1 0-3.8 0 1.9 1.9 0 0 0 3.8 0z"/>
+    <rect x="15" y="53.5" width="34" height="7" rx="3"/>
+  </g>
+</svg>
