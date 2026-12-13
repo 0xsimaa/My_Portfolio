@@ -76,13 +76,22 @@ export function BlogList({ posts }: { posts: PostCardData[] }) {
       )}
 
       {filtered.length > 0 ? (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        // Hovering a row (on a real pointer) dims the others, as in a reading list
+        <ul className="group/list mt-8 border-t border-border">
           {filtered.map((post, index) => (
-            <Reveal key={post.slugAsParams} delay={index * 60}>
-              <PostCard post={post} />
-            </Reveal>
+            <li
+              key={post.slugAsParams}
+              className="border-b border-border transition-opacity duration-300 focus-within:!opacity-100 hover:!opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/list:opacity-40"
+            >
+              <Reveal delay={index * 60}>
+                <PostCard
+                  post={post}
+                  latest={post.slugAsParams === posts[0]?.slugAsParams}
+                />
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
         <div className="mt-10 rounded-xl border border-dashed border-border bg-muted/20 p-8 text-center">
           <p className="font-mono text-sm text-muted-foreground">

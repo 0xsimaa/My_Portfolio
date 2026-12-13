@@ -143,6 +143,8 @@ export const Post = defineDocumentType(() => ({
     event: { type: "string" },
     platform: { type: "string" },
     difficulty: { type: "string" },
+    /** Minutes; overrides the word-count estimate, e.g. for a summary of an externally hosted article */
+    readingTime: { type: "number" },
     draft: { type: "boolean", default: false },
   },
   computedFields: {

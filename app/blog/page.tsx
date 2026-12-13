@@ -22,6 +22,10 @@ export default function BlogPage() {
     category: post.category,
     event: post.event,
     difficulty: post.difficulty,
+    // Frontmatter value when given, otherwise ~200 words per minute
+    minutes:
+      post.readingTime ??
+      Math.max(1, Math.round(post.body.raw.trim().split(/\s+/).length / 200)),
   }));
 
   return (

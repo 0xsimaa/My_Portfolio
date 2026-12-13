@@ -113,6 +113,17 @@ export const projects: Project[] = [
     year: "2025",
     category: "Infrastructure",
   },
+  {
+    slug: "ctf-solver-agent",
+    name: "CTF Solver Agent",
+    tagline: "Adaptive AI-powered CTF solving and learning framework",
+    description:
+      "An evidence-driven framework, in active development, for solving authorised Jeopardy-style CTF challenges (Web, Crypto, Reverse, Pwn, Forensics) and Hack The Box-style machines. The foundation built so far covers challenge intake, scoped and budgeted runs, sandboxed command execution with a live terminal, controlled tool orchestration through MCP, and independent flag verification. Implements a modular model gateway with Anthropic, OpenAI and local OpenAI-compatible adapters. Live provider integration testing remains pending. The automated solving loop, write-up storage, learning from previously solved challenges and training a locally hosted model are on the roadmap.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Valkey", "Docker", "React", "TypeScript", "MCP"],
+    repo: null,
+    year: "2026",
+    category: "Tooling",
+  },
 ]
 
 export const featuredProjects = projects.filter((project) => project.featured)
