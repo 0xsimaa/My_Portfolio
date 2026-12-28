@@ -128,7 +128,6 @@ export const certifications: Certification[] = [
   {
     name: "ISO/IEC 27001:2022 Information Security Associate",
     // Issuer taken from the certificate itself (SkillFront, 13 March 2026).
-    // The CV credits PECB — worth correcting there.
     issuer: "SkillFront",
     year: "2026",
     focus:

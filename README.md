@@ -83,5 +83,5 @@ prerendered except the RSS feed and the OG image.
 
 - Set `site.url` in `content/data/site.ts` to the real domain.
 - Confirm the LinkedIn and Medium URLs in `content/data/site.ts`.
-- The CV credits **PECB** for the ISO 27001 certificate, but the certificate
-  image itself is issued by **SkillFront** — the site follows the certificate.
+- The CV source lives in `resume/`. After editing it, rebuild with
+  `pdflatex -output-directory=public/resume resume/mahaavia-imran-resume.tex`.

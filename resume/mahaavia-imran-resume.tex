@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage[left=54pt,right=54pt,top=40pt,bottom=40pt]{geometry}
+\usepackage{xcolor,titlesec,enumitem}\usepackage[hidelinks]{hyperref}
+\definecolor{red}{HTML}{C8102E}\definecolor{dred}{HTML}{8B0000}\definecolor{grey}{HTML}{555555}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\titleformat{\section}{\color{red}\bfseries\small}{}{0pt}{\MakeUppercase}[{\color{black}\titlerule}]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+\newcommand{\entry}[2]{\par\addvspace{6pt}\textbf{#1}\hfill{\small\color{grey}#2}\par\nopagebreak}
+\newcommand{\org}[1]{\vspace{3pt}{\small\itshape\color{dred}#1}\par\nopagebreak}
+\newcommand{\desc}[1]{\vspace{3pt}{\leftskip=10pt\small #1\par}}
+\newcommand{\tag}[1]{\mbox{\colorbox{red!7}{\scriptsize\bfseries\color{dred}\strut #1}}\ }
+\newcommand{\skill}[1]{\par\addvspace{6pt}{\small\bfseries #1}\par\nopagebreak\vspace{2pt}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries MAHAAVIA IMRAN}\\[3pt]
+{\small\color{grey}Islamabad, Pakistan\quad 0325-1626856}\\[2pt]
+{\small\color{grey}\href{mailto:mahaaviaimran999@gmail.com}{\color{red}mahaaviaimran999@gmail.com}\quad GitHub: \href{https://github.com/0xsimaa}{\color{red}0xsimaa}\quad LinkedIn: \href{https://linkedin.com/in/0xsimaa}{\color{red}0xsimaa}}
+\end{center}
+\section{Professional Summary}
+{\small Focused on offensive security and red teaming. Hands-on experience with penetration testing, exploitation, and attack automation through platforms like TryHackMe, Hack The Box, and PortSwigger. Actively building red team tooling and contributing to AUCSS. Seeking a summer internship to apply practical offensive security skills in a real-world environment.\par}
+\section{Education}
+\entry{BS Cybersecurity}{2024 -- Present}\org{Air University, Islamabad, Pakistan}
+\entry{Intermediate in Computer Science (ICS)}{Completed}\org{Jinnah Jam e High School \& College, Haripur}
+\section{Certifications}
+\entry{ISO/IEC 27001:2022 Information Security Associate}{2026}\org{SkillFront -- Information Security Management}
+\section{Technical Skills}
+\skill{Programming Languages}\tag{C}\tag{C++}\tag{C\#}\tag{Python}\tag{Bash}\tag{PowerShell}\tag{x86 Assembly}
+\skill{Operating Systems}\tag{Kali Linux}\tag{Ubuntu Linux}\tag{Windows}
+\skill{Security Tools}\raggedright\tag{Nmap}\tag{Burp Suite}\tag{Metasploit}\tag{Wireshark}\tag{sqlmap}\tag{Gobuster}\tag{Hashcat}\tag{Nuclei}\tag{OpenVAS}\tag{Subfinder}\tag{LinPEAS}\tag{Searchsploit}\tag{Wazuh}\tag{BloodHound}\tag{Impacket}\tag{CrackMapExec}\par\leftskip0pt\rightskip0pt
+\skill{Other Tools}\tag{Git}\tag{VirtualBox}\tag{VMware}\tag{Docker}\tag{Tor}\tag{\LaTeX}
+\section{Experience}
+\entry{Penetration Testing Intern -- PkCERT}{2026}\org{Pakistan Computer Emergency Response Team, Penetration Testing \& Research Department}
+\desc{Performed authorized penetration testing engagements against real-world production environments and conducted independent vulnerability research under PkCERT's Vulnerability Disclosure Program.}
+\entry{Mobile Security Domain Lead -- Air Hackathon}{2026 -- Present}\org{Air Hackathon -- National Cybersecurity Event, Air University}
+\desc{Leading the Mobile Security domain at Air Hackathon, a national-level event encompassing multiple sub-events including a CTF competition.}
+\entry{Blue Team Member -- AUCSS}{2026 -- Present}\org{Air University Cyber Security Society, Islamabad}
+\desc{Participating in defensive security operations, threat monitoring, and log analysis exercises.\\Contributing to CTF challenge development and internal security training sessions.}
+\entry{Red Team Member -- AUCSS}{2025 -- 2026}\org{Air University Cyber Security Society, Islamabad}
+\desc{Conducted offensive security simulations including vulnerability exploitation and attack chaining.\\Gained hands-on exposure to red team methodologies, reconnaissance, and lateral movement concepts.}
+\entry{CTF \& Machine Developer -- AUCSS}{2025 -- Present}\org{Air University Cyber Security Society, Islamabad}
+\desc{Designing and deploying CTF challenges and vulnerable machines across web, binary exploitation, forensics, and cryptography with realistic multi-stage vulnerability chains.}
+\entry{Official CTF Player -- AIRXORIUM}{2025 -- Present}\org{AIRXORIUM -- Air University Competitive Hacking Team}
+\desc{Representing Air University as an official member of AIRXORIUM, competing in national and international CTF competitions. Contributing across web, pwn, reverse engineering, and OSINT categories with a focus on high-impact offensive challenges.}
+\section{Projects}
+\entry{Windows Compliance Tool}{}
+\desc{Audits Windows systems against CIS and NIST security benchmarks, generating actionable reports on policy violations, misconfigured services, and privilege weaknesses to streamline enterprise compliance assessments.}
+\entry{Active Decoy}{Python, Java}
+\desc{An automated ITDR (Identity Threat Detection and Response) framework that deploys convincing Active Directory honey-objects to detect and track lateral movement. Deployed in a live enterprise environment for proactive threat detection.}
+\entry{Kotoamatsukami -- Red Team Automation Tool}{}
+\desc{Modular Python framework chaining automated reconnaissance, vulnerability identification, and post-exploitation tasks into end-to-end red team workflows with minimal manual intervention.}
+\entry{Shinigami\_ZT -- Zero Trust OS AI Agent}{}
+\desc{AI-driven agent enforcing Zero Trust architecture at the OS level, continuously evaluating access requests against behavioral baselines and flagging anomalous activity in real time.}
+\entry{Secure Cyber Range Architecture}{}
+\desc{Containerized, network-segmented cyber range simulating realistic enterprise environments with strict Red Team and Blue Team boundaries for structured attack-defense exercises and security training.}
+\entry{Smart Route -- Location Spoofing Research Tool}{}
+\desc{Utility for simulating and testing GPS/network location data, enabling privacy research, geofencing bypass analysis, and assessment of location-dependent application security controls.}
+\entry{StealthPi -- Portable Network Assessment Platform}{Raspberry Pi 5, Flask, Scapy}
+\desc{Portable Raspberry Pi 5-based network assessment platform built as two decoupled Flask applications -- a Scanner App and a Dashboard App -- developed as the primary deliverable of the PkCERT internship.}
+\section{CTF \& Training}
+\entry{TryHackMe -- Premium}{}
+\desc{Completed learning paths: Pre-Security, Cybersecurity 101, Jr. Penetration Tester.\\Practical labs covering web exploitation, privilege escalation, network attacks, and Machines Exploitations.}
+\entry{Hack The Box}{}
+\desc{Solving vulnerable machines focused on exploitation, privilege escalation, and post-exploitation techniques.}
+\entry{PortSwigger Web Security Academy}{}
+\desc{Exploited web vulnerabilities including XSS, SQL injection, authentication bypass, and path traversal vulnerabilities.}
+\entry{Metasploitable2}{}
+\desc{Built and exploited a vulnerable lab environment to practice enumeration, exploitation, and privilege escalation techniques.}
+\entry{CTF Competitions}{}
+\desc{Competed in multiple CTFs across web exploitation, forensics, reverse engineering, and cryptography. Currently developing CTF challenges for AUCSS community events.}
+\end{document}
