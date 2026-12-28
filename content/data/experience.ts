@@ -21,7 +21,7 @@ export const experience: TimelineEntry[] = [
     org: "PkCERT — Pakistan Computer Emergency Response Team",
     orgUrl: "https://pkcert.gov.pk/",
     location: "Islamabad",
-    period: "2026",
+    period: "Jun 2026 — Sep 2026",
     points: [
       "Performed authorized penetration testing engagements against real-world production environments.",
       "Conducted independent vulnerability research under PkCERT's Vulnerability Disclosure Program.",
@@ -41,28 +41,17 @@ export const experience: TimelineEntry[] = [
     tags: ["Mobile Security", "Leadership"],
   },
   {
-    role: "Blue Team Member",
-    org: "AUCSS — Air University Cyber Security Society",
-    location: "Islamabad",
-    period: "2026 — Present",
-    current: true,
-    points: [
-      "Participating in defensive security operations, threat monitoring and log analysis exercises.",
-      "Contributing to CTF challenge development and internal security training sessions.",
-    ],
-    tags: ["Blue Team", "Log Analysis"],
-  },
-  {
-    role: "CTF & Machine Developer",
+    role: "Red Team & Blue Team Member",
     org: "AUCSS — Air University Cyber Security Society",
     location: "Islamabad",
     period: "2025 — Present",
     current: true,
     points: [
-      "Designing and deploying CTF challenges and vulnerable machines across web, binary exploitation, forensics and cryptography.",
-      "Building realistic multi-stage vulnerability chains rather than isolated single-flag puzzles.",
+      "Red team: offensive security simulations covering reconnaissance, exploitation, attack chaining and lateral movement.",
+      "Blue team: defensive operations, threat monitoring and log analysis exercises.",
+      "Designing CTF challenges and vulnerable machines across web, binary exploitation, forensics and cryptography.",
     ],
-    tags: ["Challenge Design", "Web", "Pwn", "Forensics"],
+    tags: ["Red Team", "Blue Team", "Challenge Design"],
   },
   {
     role: "Official CTF Player",
@@ -75,17 +64,6 @@ export const experience: TimelineEntry[] = [
       "Contributing across web, pwn, reverse engineering and OSINT, focusing on high-impact offensive challenges.",
     ],
     tags: ["CTF", "Pwn", "Reverse Engineering", "OSINT"],
-  },
-  {
-    role: "Red Team Member",
-    org: "AUCSS — Air University Cyber Security Society",
-    location: "Islamabad",
-    period: "2025 — 2026",
-    points: [
-      "Conducted offensive security simulations including vulnerability exploitation and attack chaining.",
-      "Gained hands-on exposure to red team methodology, reconnaissance and lateral movement.",
-    ],
-    tags: ["Red Team", "Lateral Movement"],
   },
 ]
 
@@ -118,6 +96,8 @@ export interface Certification {
   issuer: string
   year: string
   focus: string
+  /** Certificate ID, shown as text */
+  credentialId?: string
   /** Verification URL, when available */
   url?: string
   /** Drop the badge image in public/static/certs and reference it here */
@@ -132,6 +112,7 @@ export const certifications: Certification[] = [
     year: "2026",
     focus:
       "Information security management systems, controls and audit terminology.",
+    credentialId: "48111838617330",
     image: "/static/certs/iso.png",
   },
 ]

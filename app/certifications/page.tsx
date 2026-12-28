@@ -86,6 +86,11 @@ export default function CertificationsPage() {
                   <p className="mt-1 text-sm text-muted-foreground">
                     {cert.focus}
                   </p>
+                  {cert.credentialId && (
+                    <p className="mt-2 font-mono text-xs text-muted-foreground">
+                      ID: {cert.credentialId}
+                    </p>
+                  )}
                   {cert.url && (
                     <a
                       href={cert.url}

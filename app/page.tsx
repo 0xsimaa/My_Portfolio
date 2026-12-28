@@ -80,6 +80,12 @@ export default function ProfilePage() {
             View Blogs →
           </Link>
           <Link
+            href="/about#projects"
+            className="rounded-md border border-border px-4 py-2 font-mono text-sm text-foreground transition-all hover:border-accent hover:bg-accent/10 hover:text-accent hover:shadow-[0_0_18px_-6px_rgb(var(--accent)/0.6)] active:scale-95"
+          >
+            View Projects →
+          </Link>
+          <Link
             href="/certifications"
             className="rounded-md border border-border px-4 py-2 font-mono text-sm text-foreground transition-all hover:border-accent hover:bg-accent/10 hover:text-accent hover:shadow-[0_0_18px_-6px_rgb(var(--accent)/0.6)] active:scale-95"
           >
