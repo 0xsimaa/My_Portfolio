@@ -62,27 +62,40 @@ export default function AboutPage() {
         <h2 className="font-mono text-2xl font-bold tracking-tight text-foreground">
           Experience
         </h2>
-        <ol className="mt-8">
-          {experience.map((entry, i) => (
-            <li key={entry.role} className="group grid gap-x-6 sm:grid-cols-[9rem_2.5rem_1fr]">
-              <p className="hidden pt-5 text-right font-mono text-xs text-muted-foreground sm:block">{entry.period}</p>
-              <div aria-hidden className="relative hidden justify-center sm:flex">
-                {i < experience.length - 1 && <span className="absolute bottom-0 top-12 w-px bg-accent/30" />}
-                <span className={`relative mt-2.5 flex h-10 w-10 items-center justify-center rounded-lg border border-accent/60 font-mono text-xs transition-colors group-hover:bg-accent group-hover:text-accent-foreground ${entry.current ? "bg-accent/15 text-accent shadow-[0_0_16px_-4px_rgb(var(--accent))]" : "text-accent"}`}>{String(i + 1).padStart(2, "0")}</span>
-              </div>
-              <div className="mb-5 rounded-xl border border-border bg-muted/20 p-5 transition-all group-hover:translate-x-1 group-hover:border-accent/60">
-                <p className="mb-1 font-mono text-xs text-accent sm:hidden">{entry.period}</p>
-                <h3 className="font-mono text-base font-semibold text-foreground">{entry.role}</h3>
-                <p className="mt-1 text-sm text-accent">{entry.org}</p>
-                <ul className="mt-3 space-y-1.5">
-                  {entry.points.map((pt) => (
-                    <li key={pt} className="text-sm leading-relaxed text-muted-foreground">{pt}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-8 overflow-hidden rounded-xl border border-border bg-muted/20">
+          <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
+            <span className="ml-2 font-mono text-xs text-muted-foreground">~$ cat experience.log</span>
+          </div>
+          <ol className="p-4 sm:p-6">
+            {experience.map((entry) => (
+              <li key={entry.role} className="group relative flex gap-4 pb-4 last:pb-0 sm:gap-5">
+                <div className="min-w-0 flex-1 rounded-lg border border-border bg-background/50 p-4 transition-all group-hover:translate-x-1 group-hover:border-accent/60">
+                  <p className="flex flex-wrap items-center justify-between gap-x-3 font-mono text-xs">
+                    <span className="text-yellow-500">{entry.period}</span>
+                    {entry.current && <span className="text-accent">(HEAD -&gt; active)</span>}
+                  </p>
+                  <h3 className="mt-1.5 font-mono text-base font-semibold text-foreground">{entry.role}</h3>
+                  <p className="text-sm text-accent">{entry.org}</p>
+                  <ul className="mt-2 space-y-1">
+                    {entry.points.map((pt) => (
+                      <li key={pt} className="flex gap-2 text-sm leading-relaxed text-muted-foreground"><span aria-hidden className="font-mono text-accent">+</span><span>{pt}</span></li>
+                    ))}
+                  </ul>
+                  {entry.tags && (
+                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                      {entry.tags.map((tag) => (
+                        <li key={tag} className="rounded border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground">{tag}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* ==================== Education ==================== */}
