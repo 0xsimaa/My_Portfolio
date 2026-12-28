@@ -13,7 +13,6 @@ import { skillGroups } from "@/content/data/skills";
 import {
   education,
   experience,
-  type TimelineEntry,
 } from "@/content/data/experience";
 
 export const metadata: Metadata = {
@@ -21,86 +20,6 @@ export const metadata: Metadata = {
   description:
     "Everything in one place — projects, experience, education, skills, certifications and training.",
 };
-
-function TimelineItem({ entry }: { entry: TimelineEntry }) {
-  return (
-    <li className="relative pl-8">
-      {/* Node on the rail */}
-      <span
-        aria-hidden
-        className={`absolute left-0 top-6 z-10 flex h-3 w-3 -translate-x-[calc(50%-0.5px)] items-center justify-center rounded-full border-2 border-accent bg-background ${
-          entry.current ? "shadow-[0_0_10px_rgb(var(--accent)/0.8)]" : ""
-        }`}
-      >
-        {entry.current && (
-          <span className="absolute h-3 w-3 animate-ping rounded-full bg-accent opacity-60" />
-        )}
-      </span>
-
-      {/* Short connector from the rail to the card */}
-      <span
-        aria-hidden
-        className="absolute left-1.5 top-[1.85rem] h-px w-6 bg-accent/40"
-      />
-
-      <div className="rounded-xl border border-border bg-muted/20 p-5 transition-colors hover:border-accent/50">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="font-mono text-base font-semibold text-foreground">
-            {entry.role}
-          </h3>
-          <span className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
-            {entry.period}
-          </span>
-        </div>
-
-        <p className="mt-1.5 text-sm text-accent">
-          {entry.orgUrl ? (
-            <a
-              href={entry.orgUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline-offset-4 hover:underline"
-            >
-              {entry.org}
-            </a>
-          ) : (
-            entry.org
-          )}
-          {entry.location && (
-            <span className="text-muted-foreground"> · {entry.location}</span>
-          )}
-        </p>
-
-        <ul className="mt-4 space-y-2.5">
-          {entry.points.map((point) => (
-            <li
-              key={point}
-              className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground"
-            >
-              <span aria-hidden className="mt-0.5 shrink-0 text-accent">
-                ▸
-              </span>
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
-
-        {entry.tags && (
-          <ul className="mt-4 flex flex-wrap gap-1.5 border-t border-border pt-4">
-            {entry.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded border border-border bg-background/60 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </li>
-  );
-}
 
 export default function AboutPage() {
   const page = allPages.find((doc) => doc.slugAsParams === "about");
@@ -143,13 +62,27 @@ export default function AboutPage() {
         <h2 className="font-mono text-2xl font-bold tracking-tight text-foreground">
           Experience
         </h2>
-        <ul className="relative mt-8 space-y-6 before:absolute before:bottom-2 before:left-0 before:top-2 before:w-px before:bg-gradient-to-b before:from-accent before:via-accent/40 before:to-transparent">
-          {experience.map((entry, index) => (
-            <Reveal key={`${entry.role}-${entry.period}`} delay={index * 60}>
-              <TimelineItem entry={entry} />
-            </Reveal>
+        <ol className="mt-8">
+          {experience.map((entry, i) => (
+            <li key={entry.role} className="group grid gap-x-6 sm:grid-cols-[9rem_2.5rem_1fr]">
+              <p className="hidden pt-5 text-right font-mono text-xs text-muted-foreground sm:block">{entry.period}</p>
+              <div aria-hidden className="relative hidden justify-center sm:flex">
+                {i < experience.length - 1 && <span className="absolute bottom-0 top-12 w-px bg-accent/30" />}
+                <span className={`relative mt-2.5 flex h-10 w-10 items-center justify-center rounded-lg border border-accent/60 font-mono text-xs transition-colors group-hover:bg-accent group-hover:text-accent-foreground ${entry.current ? "bg-accent/15 text-accent shadow-[0_0_16px_-4px_rgb(var(--accent))]" : "text-accent"}`}>{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <div className="mb-5 rounded-xl border border-border bg-muted/20 p-5 transition-all group-hover:translate-x-1 group-hover:border-accent/60">
+                <p className="mb-1 font-mono text-xs text-accent sm:hidden">{entry.period}</p>
+                <h3 className="font-mono text-base font-semibold text-foreground">{entry.role}</h3>
+                <p className="mt-1 text-sm text-accent">{entry.org}</p>
+                <ul className="mt-3 space-y-1.5">
+                  {entry.points.map((pt) => (
+                    <li key={pt} className="text-sm leading-relaxed text-muted-foreground">{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
       {/* ==================== Education ==================== */}
