@@ -28,7 +28,7 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
       {/* Node on the rail */}
       <span
         aria-hidden
-        className={`absolute left-0 top-5 flex h-3 w-3 -translate-x-1/2 items-center justify-center rounded-full border-2 border-accent bg-background ${
+        className={`absolute left-0 top-6 z-10 flex h-3 w-3 -translate-x-[calc(50%-0.5px)] items-center justify-center rounded-full border-2 border-accent bg-background ${
           entry.current ? "shadow-[0_0_10px_rgb(var(--accent)/0.8)]" : ""
         }`}
       >
@@ -37,12 +37,18 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
         )}
       </span>
 
+      {/* Short connector from the rail to the card */}
+      <span
+        aria-hidden
+        className="absolute left-1.5 top-[1.85rem] h-px w-6 bg-accent/40"
+      />
+
       <div className="rounded-xl border border-border bg-muted/20 p-5 transition-colors hover:border-accent/50">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 className="font-mono text-base font-semibold text-foreground">
             {entry.role}
           </h3>
-          <span className="shrink-0 font-mono text-xs text-muted-foreground">
+          <span className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
             {entry.period}
           </span>
         </div>
@@ -137,7 +143,7 @@ export default function AboutPage() {
         <h2 className="font-mono text-2xl font-bold tracking-tight text-foreground">
           Experience
         </h2>
-        <ul className="mt-8 space-y-6 border-l border-border pl-6">
+        <ul className="relative mt-8 space-y-6 before:absolute before:bottom-2 before:left-0 before:top-2 before:w-px before:bg-gradient-to-b before:from-accent before:via-accent/40 before:to-transparent">
           {experience.map((entry, index) => (
             <Reveal key={`${entry.role}-${entry.period}`} delay={index * 60}>
               <TimelineItem entry={entry} />

@@ -17,33 +17,241 @@ platform: "TryHackMe"
 readingTime: 5
 ---
 
-> The full write-up is published on Medium:
-> **[TryHackMe — Flag Vault 2: Format String Vulnerability (CWE-134) →](https://medium.com/@mahaaviaimran999/tryhackme-flag-vault-2-format-string-vulnerability-cwe-134-8c4edb8a8aa8)**
-
-## Overview
-
-A technical walkthrough of identifying and exploiting a format string
-vulnerability in a C application from the **Flag Vault 2** challenge on
-TryHackMe, part of **Hackfinity Battle 2025**.
-
 | Field | Value |
 | --- | --- |
 | Platform | TryHackMe |
 | Event | Hackfinity Battle 2025 |
 | Category | PWN / Binary Exploitation |
+| Challenge | Flag Vault 2 |
 | Vulnerability | Format String Vulnerability |
-| Weakness | CWE-134: Use of Externally-Controlled Format String |
+| CWE | CWE-134 |
 | Author | Mahaavia Imran (0xSimaa) |
 
-## What the write-up covers
+## 1. Introduction
 
-- **Source-code analysis** of the provided C application.
-- **Vulnerability identification**: locating the format string flaw.
-- **Exploitation** of the vulnerability to retrieve the flag.
-- **Remediation**: how the code should be fixed.
+For this challenge, I worked on Flag Vault 2, a PWN challenge from TryHackMe’s Hackfinity Battle 2025.
 
-## Read the full write-up
+The application displayed an interesting message:
 
-The complete walkthrough, with the code, commands and reasoning at each step,
-is on Medium:
-[Read it on Medium](https://medium.com/@mahaaviaimran999/tryhackme-flag-vault-2-format-string-vulnerability-cwe-134-8c4edb8a8aa8).
+> Version 2.1 — Fixed print_flag to not print the flag. Nothing you can do about it!
+
+This suggested that the previous version had an issue with flag disclosure. I wanted to investigate whether the updated implementation had actually addressed the underlying vulnerability.
+
+Rather than relying on a predefined walkthrough, I decided to examine the application, understand its source code, and investigate its input-handling behaviour before attempting exploitation.
+
+## 2. Initial Access
+
+I connected to the target using Netcat:
+
+```bash
+nc 10.114.161.223 1337
+```
+
+The application displayed its banner and prompted me for a username.
+
+After establishing the connection, I moved towards examining the source code to understand how the application processed the supplied username.
+
+## 3. Source Code Analysis
+
+The most relevant function in the source code was `print_flag()`:
+
+```c
+void print_flag(char *username) {
+    FILE *f = fopen("flag.txt", "r");
+    char flag[200];
+
+    fgets(flag, 199, f);
+    // printf("%s", flag);
+
+    printf("Hello, ");
+    printf(username);
+    printf(". Was version 2.0 too simple for you? Well I don't see no flags being shown now xD xD xD...\n\n");
+    printf("Yours truly,\nByteReaper\n\n");
+}
+```
+
+There were two important observations.
+
+First, the application reads the flag from `flag.txt` into a local character array:
+
+```c
+char flag[200];
+fgets(flag, 199, f);
+```
+
+The original statement that printed the flag had been commented out:
+
+```c
+// printf("%s", flag);
+```
+
+However, another issue remained:
+
+```c
+printf(username);
+```
+
+This statement became the primary focus of my investigation.
+
+## 4. Vulnerability Identification — CWE-134
+
+**CWE-134: Use of Externally-Controlled Format String**
+
+The vulnerability occurs when externally controlled input is passed directly as the format string to a formatting function.
+
+In this case:
+
+```c
+printf(username);
+```
+
+The application interprets the supplied username as formatting instructions rather than ordinary text.
+
+A secure implementation would be:
+
+```c
+printf("%s", username);
+```
+
+Here, the format string is fixed, and the username is treated as data.
+
+### Why is this vulnerable?
+
+The `printf()` function supports format specifiers such as:
+
+| Specifier | Purpose |
+| --- | --- |
+| `%p` | Displays a pointer representation |
+| `%x` | Displays an unsigned integer in hexadecimal |
+| `%lx` | Displays an unsigned long in hexadecimal |
+| `%s` | Reads and displays a null-terminated string |
+
+Since the application does not provide additional formatting arguments, supplying format specifiers can cause `printf()` to process values that were never intentionally passed to it.
+
+This results in undefined behaviour and can lead to information disclosure or other security impacts.
+
+**Vulnerability references:**
+
+- [MITRE CWE-134 — Use of Externally-Controlled Format String](https://cwe.mitre.org/data/definitions/134.html)
+- CERT C FIO30-C — Exclude user input from format strings
+- Linux printf(3) Manual
+
+## 5. Understanding the Vulnerability Before Exploitation
+
+Before attempting to obtain the flag, I wanted to understand how the vulnerable function behaved.
+
+The important distinction was between `%p` and `%s`:
+
+- `%p` displays a pointer representation.
+- `%s` interprets the corresponding value as a pointer to a character string and attempts to read its contents.
+
+I also looked into variadic functions and how `printf()` processes arguments based on the supplied format string.
+
+On Linux x86–64, argument handling follows the System V AMD64 calling convention. However, because this function does not supply the expected variadic arguments, its behaviour is undefined. The output should not be treated as a guaranteed or predictable memory layout.
+
+Understanding these concepts helped me approach the challenge through observation rather than blindly trying inputs.
+
+## 6. Testing and Exploitation
+
+I began experimenting with different format specifiers through the service’s Username prompt.
+
+My first test was:
+
+```text
+%p %s
+```
+
+The application returned:
+
+```text
+Hello, 0x7ffd64852070 (null).
+```
+
+I then added another `%s` specifier:
+
+```text
+%p %s %s
+```
+
+This produced:
+
+```text
+Hello, 0x7ffcb86ed960 (null) H=.
+```
+
+These results showed that the application was interpreting the supplied format specifiers instead of treating the username as ordinary text.
+
+After further experimentation, I used the following input:
+
+```text
+%p %p %p %p %s
+```
+
+The application returned:
+
+```text
+Hello, 0x7ffd51d19f80 (nil) 0x7faf95f55887 0x7 THM{format_issues}
+```
+
+The flag was successfully disclosed through the vulnerable `printf()` statement.
+
+### Why did it work?
+
+The application had already read the flag into its local flag array. Although the explicit flag-printing statement was disabled, the vulnerable format string remained.
+
+The `%s` conversion caused a value processed by `printf()` to be interpreted as a string pointer. In my observed execution, this resulted in the flag contents being displayed.
+
+The exact behaviour depends on the binary, runtime environment, architecture, and calling convention. It is not a universal or guaranteed result.
+
+## 7. Root Cause and Remediation
+
+The root cause was passing externally controlled input directly to `printf()` as its format string.
+
+The developer removed the explicit flag-printing statement but left the vulnerable input-handling operation unchanged.
+
+Vulnerable:
+
+```c
+printf(username);
+```
+
+Secure:
+
+```c
+printf("%s", username);
+```
+
+Using a constant format string prevents user-controlled input from being interpreted as formatting instructions.
+
+Developers should also enable compiler warnings and use static analysis to identify similar issues during development.
+
+## 8. Challenge Outcome
+
+This challenge demonstrated that disabling the direct flag-printing statement was not enough to secure the application. The underlying format string vulnerability remained exploitable.
+
+By examining the source code, testing format specifiers, and refining my input based on the observed output, I was able to retrieve the flag:
+
+```text
+THM{format_issues}
+```
+
+The successful result was specific to the challenge binary and its execution environment; different binaries may behave differently.
+
+## 9. Conclusion
+
+Flag Vault 2 was a useful introduction to format string vulnerabilities and the importance of understanding how C applications handle user-controlled input.
+
+The key takeaway was that removing an explicit output statement does not necessarily eliminate an underlying vulnerability. The remaining `printf(username)` statement still allowed externally controlled formatting instructions to be processed.
+
+This challenge helped me understand CWE-134, variadic functions, pointers, and the relationship between formatted output and memory disclosure.
+
+Most importantly, it reinforced my approach to binary exploitation: understand the implementation, investigate its behaviour, and build a testing methodology based on what the evidence reveals.
+
+## References
+
+- MITRE — CWE-134
+- CERT C — FIO30-C
+- Linux Manual — printf(3)
+- System V AMD64 ABI
+
+*Also published on [Medium](https://medium.com/@mahaaviaimran999/tryhackme-flag-vault-2-format-string-vulnerability-cwe-134-8c4edb8a8aa8).*
