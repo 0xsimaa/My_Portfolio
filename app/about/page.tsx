@@ -62,40 +62,55 @@ export default function AboutPage() {
         <h2 className="font-mono text-2xl font-bold tracking-tight text-foreground">
           Experience
         </h2>
-        <div className="mt-8 overflow-hidden rounded-xl border border-border bg-muted/20">
-          <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
-            <span className="ml-2 font-mono text-xs text-muted-foreground">~$ cat experience.log</span>
-          </div>
-          <ol className="p-4 sm:p-6">
-            {experience.map((entry) => (
-              <li key={entry.role} className="group relative flex gap-4 pb-4 last:pb-0 sm:gap-5">
-                <div className="min-w-0 flex-1 rounded-lg border border-border bg-background/50 p-4 transition-all group-hover:translate-x-1 group-hover:border-accent/60">
-                  <p className="flex flex-wrap items-center justify-between gap-x-3 font-mono text-xs">
-                    <span className="text-yellow-500">{entry.period}</span>
-                    {entry.current && <span className="text-accent">(HEAD -&gt; active)</span>}
+        {/* Numbered rail; hovering (or focusing) a role slides its card to
+            reveal the dates underneath. Small screens show dates in the card. */}
+        <ol className="mt-8">
+          {experience.map((entry, i) => (
+            <li
+              key={entry.role}
+              tabIndex={0}
+              className="group flex gap-4 outline-none sm:gap-6"
+            >
+              <div aria-hidden className="relative flex w-10 shrink-0 justify-center">
+                {i < experience.length - 1 && (
+                  <span className="absolute bottom-0 top-12 w-px bg-accent/30" />
+                )}
+                <span
+                  className={`mt-2.5 flex h-10 w-10 items-center justify-center rounded-lg border border-accent/60 font-mono text-xs text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground group-focus:bg-accent group-focus:text-accent-foreground ${
+                    entry.current ? "bg-accent/15 shadow-[0_0_16px_-4px_rgb(var(--accent))]" : ""
+                  }`}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <div className="relative mb-5 min-w-0 flex-1">
+                <p className="absolute left-0 top-5 hidden w-24 flex-col gap-1 font-mono text-xs text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 sm:flex">
+                  {entry.period.split(" — ").map((part, n) => (
+                    <span key={part}>{n === 0 ? part : `→ ${part}`}</span>
+                  ))}
+                </p>
+                {/* Margin and right padding trade places, so text never rewraps */}
+                <div className="relative h-full rounded-xl border border-border bg-muted/20 p-5 transition-all duration-300 group-hover:border-accent/60 group-focus:border-accent/60 sm:pr-[7.75rem] sm:group-hover:ml-[6.5rem] sm:group-hover:pr-5 sm:group-focus:ml-[6.5rem] sm:group-focus:pr-5">
+                  <p className="mb-1 font-mono text-xs text-accent sm:sr-only">
+                    {entry.period}
                   </p>
-                  <h3 className="mt-1.5 font-mono text-base font-semibold text-foreground">{entry.role}</h3>
-                  <p className="text-sm text-accent">{entry.org}</p>
-                  <ul className="mt-2 space-y-1">
-                    {entry.points.map((pt) => (
-                      <li key={pt} className="flex gap-2 text-sm leading-relaxed text-muted-foreground"><span aria-hidden className="font-mono text-accent">+</span><span>{pt}</span></li>
+                  <h3 className="font-mono text-base font-semibold text-foreground">
+                    {entry.role}
+                  </h3>
+                  <p className="mt-1 text-sm text-accent">{entry.org}</p>
+                  <ul className="mt-3 space-y-1.5">
+                    {entry.points.map((point) => (
+                      <li key={point} className="text-sm leading-relaxed text-muted-foreground">
+                        {point}
+                      </li>
                     ))}
                   </ul>
-                  {entry.tags && (
-                    <ul className="mt-3 flex flex-wrap gap-1.5">
-                      {entry.tags.map((tag) => (
-                        <li key={tag} className="rounded border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground">{tag}</li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* ==================== Education ==================== */}
